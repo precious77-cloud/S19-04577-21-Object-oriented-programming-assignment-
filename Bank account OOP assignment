@@ -1,0 +1,89 @@
+cppCopy# include <iostream>
+
+# include <string>
+
+class BankAccount {
+
+private:
+
+    int accountNumber;
+
+    std::string accountHolder;
+
+    double balance;
+
+public:
+
+    // Constructor
+
+    BankAccount(int accNumber, std::string accHolder, double initialBalance) : 
+
+        accountNumber(accNumber), accountHolder(accHolder), balance(initialBalance) {}
+
+    // Deposit method
+
+    void deposit(double amount) {
+
+        balance += amount;
+
+        std::cout << "Deposit: " << amount << std::endl;
+
+        std::cout << "New Balance: " << balance << std::endl;
+
+    }
+
+    // Withdraw method
+
+    void withdraw(double amount) {
+
+        if (amount <= balance) {
+
+            balance -= amount;
+
+            std::cout << "Withdrawal: " << amount << std::endl;
+
+            std::cout << "New Balance: " << balance << std::endl;
+
+        } else {
+
+            std::cout << "Insufficient funds!" << std::endl;
+
+        }
+
+    }
+
+    // Display account details
+
+    void displayAccount() {
+
+        std::cout << "Account Number: " << accountNumber << std::endl;
+
+        std::cout << "Account Holder: " << accountHolder << std::endl;
+
+        std::cout << "Balance: " << balance << std::endl;
+
+    }
+
+};
+
+int main() {
+
+    // Create a BankAccount object
+
+    BankAccount account(101, "John", 5000);
+
+    // Display initial account details
+
+    account.displayAccount();
+
+    // Perform deposit
+
+    account.deposit(1000);
+
+    // Perform withdrawal
+
+    account.withdraw(2000);
+
+    return 0;
+
+}
